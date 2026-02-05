@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Auction 2026 - Live</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --electric-blue: #00d4ff;
+    --neon-pink: #ff006e;
+    --bright-orange: #ff6b00;
+    --vivid-purple: #8338ec;
+    --lime-green: #06ffa5;
+    --gold: #ffbe0b;
+    --dark-bg: #050a1e;
+    --card-bg: #0d1b3e;
+    --glass-border: rgba(0, 212, 255, 0.3);
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: linear-gradient(135deg, #050a1e 0%, #0d1b3e 50%, #1a0b2e 100%);
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: transparent;
+}
+
+* {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-image: url('hero-img.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 10, 30, 0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    animation: heroFadeIn 1.5s ease-out;
+}
+
+@keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(60px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    font-weight: 400;
+    letter-spacing: 1rem;
+    background: linear-gradient(135deg, var(--electric-blue), var(--neon-pink), var(--bright-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.6));
+}
+
+.hero-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--gold);
+    text-shadow: 0 0 50px rgba(255, 190, 11, 0.8);
+    margin-bottom: 2rem;
+    animation: yearPulse 2s ease-in-out infinite;
+}
+
+@keyframes yearPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.hero-quote {
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.2rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.cta-button {
+    padding: 1.5rem 4rem;
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.3rem;
+    background: linear-gradient(135deg, var(--electric-blue), var(--neon-pink));
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 50px rgba(0, 212, 255, 0.5);
+    border-radius: 10px;
+}
+
+.cta-button:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 20px 70px rgba(255, 0, 110, 0.6);
+}
+
+.auction-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #050a1e 0%, #0d1b3e 50%, #1a0b2e 100%);
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: rgba(13, 27, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--electric-blue);
+    box-shadow: 0 5px 30px rgba(0, 212, 255, 0.3);
+}
+
+.main-title-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.main-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.3rem;
+    background: linear-gradient(135deg, var(--electric-blue), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 0, 0, 0.15);
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    border: 1.5px solid #ff0000;
+    animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.7); }
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff0000;
+    border-radius: 50%;
+    animation: liveDotBlink 1.5s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+@keyframes liveDotBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+.live-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    color: #ff0000;
+    letter-spacing: 0.1rem;
+    font-weight: 700;
+}
+
+.reset-btn {
+    padding: 0.8rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.15rem;
+    background: rgba(255, 0, 110, 0.2);
+    border: 3px solid var(--neon-pink);
+    color: var(--neon-pink);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.reset-btn:hover {
+    background: var(--neon-pink);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 5px 30px rgba(255, 0, 110, 0.5);
+}
+
+.setup-controls {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    background: rgba(13, 27, 62, 0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--glass-border);
+}
+
+.setup-section {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+}
+
+.setup-btn {
+    flex: 1;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Rajdhani', sans-serif;
+    background: rgba(0, 212, 255, 0.1);
+    border: 3px solid var(--electric-blue);
+    color: var(--electric-blue);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.setup-btn:hover {
+    background: var(--electric-blue);
+    color: #050a1e;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 212, 255, 0.4);
+}
+
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    background: rgba(13, 27, 62, 0.4);
+}
+
+.team-card {
+    background: rgba(13, 27, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--electric-blue);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+}
+
+.team-card.active-bidder {
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(255, 190, 11, 0.8);
+    animation: activeBidder 2s ease-in-out infinite;
+}
+
+@keyframes activeBidder {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.team-logo {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 0.5rem;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.4));
+}
+
+.team-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--electric-blue);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1rem;
+}
+
+.team-budget {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    text-shadow: 0 0 15px rgba(255, 190, 11, 0.6);
+}
+
+.team-spent {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 0.3rem;
+}
+
+.main-content {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.player-section {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.player-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(13, 27, 62, 0.9), rgba(26, 11, 46, 0.9));
+    backdrop-filter: blur(20px);
+    border: 4px solid var(--electric-blue);
+    border-radius: 25px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4);
+    animation: cardFloat 6s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+.player-card::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    background: linear-gradient(90deg, 
+        var(--electric-blue), 
+        var(--neon-pink), 
+        var(--bright-orange), 
+        var(--vivid-purple),
+        var(--electric-blue)
+    );
+    background-size: 300% 300%;
+    border-radius: 25px;
+    z-index: -1;
+    animation: borderAnimation 3s linear infinite;
+}
+
+@keyframes borderAnimation {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+.player-avatar {
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--electric-blue), var(--vivid-purple));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.6);
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+.player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player-avatar span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 7rem;
+    color: white;
+    font-weight: 700;
+}
+
+.player-info {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.player-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.2rem;
+    color: white;
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+}
+
+.player-category-badge {
+    display: inline-block;
+    padding: 0.6rem 2rem;
+    background: linear-gradient(135deg, var(--vivid-purple), var(--neon-pink));
+    border-radius: 25px;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 25px rgba(131, 56, 236, 0.5);
+}
+
+.player-category-badge span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.15rem;
+}
+
+.player-base-price {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 700;
+}
+
+.player-base-price span {
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    text-shadow: 0 0 20px rgba(255, 190, 11, 0.6);
+}
+
+.current-bid-section {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    border: 3px solid var(--gold);
+    box-shadow: inset 0 0 30px rgba(255, 190, 11, 0.3);
+}
+
+.bid-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.2rem;
+    margin-bottom: 1rem;
+}
+
+.bid-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(255, 190, 11, 1);
+    margin-bottom: 1rem;
+    animation: bidPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes bidPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.bidding-team {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--electric-blue);
+    letter-spacing: 0.15rem;
+}
+
+.controls-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.bidding-controls {
+    background: rgba(13, 27, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border: 3px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.bidding-controls h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--electric-blue);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.15rem;
+}
+
+.team-select {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background: rgba(0, 212, 255, 0.1);
+    border: 2px solid var(--electric-blue);
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.team-select option {
+    background: var(--card-bg);
+    color: white;
+}
+
+.control-btn {
+    width: 100%;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: 'Bebas Neue', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    letter-spacing: 0.15rem;
+}
+
+.bid-btn {
+    background: rgba(131, 56, 236, 0.2);
+    border: 2px solid var(--vivid-purple);
+    color: var(--vivid-purple);
+}
+
+.bid-btn:hover {
+    background: var(--vivid-purple);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(131, 56, 236, 0.5);
+}
+
+.sold-btn {
+    background: rgba(6, 255, 165, 0.2);
+    border: 2px solid var(--lime-green);
+    color: var(--lime-green);
+}
+
+.sold-btn:hover {
+    background: var(--lime-green);
+    color: #050a1e;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(6, 255, 165, 0.5);
+}
+
+.unsold-btn {
+    background: rgba(255, 0, 110, 0.2);
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink);
+}
+
+.unsold-btn:hover {
+    background: var(--neon-pink);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 0, 110, 0.5);
+}
+
+.bottom-section {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0 2rem 2rem 2rem;
+}
+
+.list-section {
+    flex: 1;
+    background: rgba(13, 27, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 400px;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.list-header h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.15rem;
+}
+
+.sold-section h3 {
+    color: var(--lime-green);
+}
+
+.unsold-section h3 {
+    color: var(--neon-pink);
+}
+
+.count-badge {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+}
+
+.player-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.player-list-item {
+    background: rgba(0, 212, 255, 0.08);
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    border-radius: 10px;
+    border-left: 3px solid var(--electric-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.player-list-item:hover {
+    background: rgba(0, 212, 255, 0.15);
+    transform: translateX(8px);
+}
+
+.player-list-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.player-list-info {
+    text-align: right;
+}
+
+.player-list-price {
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+}
+
+.player-list-team {
+    color: var(--electric-blue);
+    font-size: 0.95rem;
+    margin-top: 0.2rem;
+}
+
+.export-reset-section {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.export-btn {
+    flex: 1;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Bebas Neue', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    letter-spacing: 0.1rem;
+    background: rgba(255, 190, 11, 0.2);
+    border: 2px solid var(--gold);
+    color: var(--gold);
+}
+
+.export-btn:hover {
+    background: var(--gold);
+    color: #050a1e;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 190, 11, 0.5);
+}
+
+.results-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3000;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(15px);
+}
+
+.results-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: modalFadeIn 0.4s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.results-content {
+    position: relative;
+    background: linear-gradient(135deg, rgba(13, 27, 62, 0.95), rgba(26, 11, 46, 0.95));
+    backdrop-filter: blur(30px);
+    border: 3px solid var(--electric-blue);
+    border-radius: 25px;
+    padding: 3rem;
+    max-width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.9);
+    animation: modalSlideIn 0.5s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from { transform: scale(0.9) translateY(50px); }
+    to { transform: scale(1) translateY(0); }
+}
+
+.close-results {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: var(--neon-pink);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Bebas Neue', sans-serif;
+    box-shadow: 0 8px 25px rgba(255, 0, 110, 0.5);
+}
+
+.close-results:hover {
+    background: var(--electric-blue);
+    transform: rotate(90deg) scale(1.1);
+}
+
+.results-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.3rem;
+    background: linear-gradient(135deg, var(--gold), var(--electric-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.view-scores-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.view-scores-btn {
+    padding: 1rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: 'Bebas Neue', sans-serif;
+    background: rgba(0, 212, 255, 0.2);
+    border: 2px solid var(--electric-blue);
+    color: var(--electric-blue);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    letter-spacing: 0.15rem;
+}
+
+.view-scores-btn:hover {
+    background: var(--electric-blue);
+    color: #050a1e;
+    transform: scale(1.05);
+    box-shadow: 0 8px 30px rgba(0, 212, 255, 0.5);
+}
+
+.view-scores-btn.active {
+    background: var(--electric-blue);
+    color: #050a1e;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.result-team-card {
+    background: rgba(13, 27, 62, 0.6);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid var(--glass-border);
+    transition: all 0.3s ease;
+}
+
+.result-team-card:hover {
+    border-color: var(--electric-blue);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px rgba(0, 212, 255, 0.4);
+}
+
+.result-team-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--glass-border);
+}
+
+.result-team-logo {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.5));
+}
+
+.result-team-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--electric-blue);
+    letter-spacing: 0.1rem;
+    margin-bottom: 1rem;
+}
+
+.result-team-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(255, 190, 11, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.result-team-score.visible {
+    display: flex;
+}
+
+.score-icon {
+    font-size: 1.8rem;
+}
+
+.result-team-budget {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 0.8rem;
+}
+
+.result-team-squad {
+    margin-top: 1.5rem;
+}
+
+.result-squad-header {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--vivid-purple);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1rem;
+}
+
+.result-squad-item {
+    padding: 0.8rem;
+    margin-bottom: 0.6rem;
+    background: rgba(131, 56, 236, 0.08);
+    border-left: 3px solid var(--vivid-purple);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.result-squad-item:hover {
+    background: rgba(131, 56, 236, 0.15);
+    transform: translateX(5px);
+}
+
+.player-price-points {
+    display: none;
+}
+
+.player-price-points.visible {
+    display: inline;
+}
+
+.sold-popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, rgba(6, 255, 165, 0.95), rgba(0, 212, 255, 0.95));
+    padding: 3rem 5rem;
+    border-radius: 20px;
+    z-index: 1000;
+    box-shadow: 0 25px 80px rgba(6, 255, 165, 0.6);
+    animation: popupAppear 0.5s ease-out;
+    border: 4px solid white;
+}
+
+@keyframes popupAppear {
+    from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.popup-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: #050a1e;
+    text-align: center;
+    letter-spacing: 0.4rem;
+    text-shadow: 0 4px 15px rgba(255, 255, 255, 0.5);
+}
+
+.unsold-popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, rgba(255, 0, 110, 0.95), rgba(255, 107, 0, 0.95));
+    padding: 3rem 5rem;
+    border-radius: 20px;
+    z-index: 1000;
+    box-shadow: 0 25px 80px rgba(255, 0, 110, 0.6);
+    animation: popupAppear 0.5s ease-out;
+    border: 4px solid white;
+}
+
+@media (max-width: 1600px) {
+    .results-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .teams-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="hero-section" id="heroSection">
+        <div class="hero-content">
+            <h1 class="hero-title">IPL AUCTION</h1>
+            <div class="hero-year">2026</div>
+            <p class="hero-quote">"Where Strategy Meets Excellence"</p>
+            <button class="cta-button" onclick="enterAuction()">ENTER AUCTION</button>
+        </div>
+    </div>
+
+    <div class="auction-container" id="auctionSection" style="display: none;">
+        <div class="top-bar">
+            <div class="main-title-container">
+                <h1 class="main-title">🏏 IPL AUCTION</h1>
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    <div class="live-text">LIVE</div>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="resetAll()">🔄 RESET</button>
+        </div>
+
+        <div class="setup-controls">
+            <div class="setup-section">
+                <input type="file" id="excelUpload" accept=".xlsx,.xls" style="display:none">
+                <button class="setup-btn" onclick="document.getElementById('excelUpload').click()">📁 UPLOAD EXCEL</button>
+                <input type="file" id="imageUpload" webkitdirectory directory multiple style="display:none">
+                <button class="setup-btn" onclick="document.getElementById('imageUpload').click()">🖼️ UPLOAD IMAGES</button>
+                <button class="setup-btn" onclick="initializeAuction()">🚀 INITIALIZE</button>
+                <button class="setup-btn" onclick="startAuction()">▶️ START AUCTION</button>
+            </div>
+        </div>
+
+        <div class="teams-grid" id="teamsGrid"></div>
+
+        <div class="main-content">
+            <div class="player-section">
+                <div class="player-card" id="playerCard">
+                    <div class="player-avatar" id="playerAvatarContainer">
+                        <span id="playerAvatar">?</span>
+                    </div>
+                    <div class="player-info">
+                        <h2 class="player-name" id="playerName">AWAITING PLAYER</h2>
+                        <div class="player-category-badge">
+                            <span id="playerCategory">---</span>
+                        </div>
+                        <div class="player-base-price">
+                            BASE: <span id="playerBasePrice">--</span> CR
+                        </div>
+                    </div>
+                    <div class="current-bid-section">
+                        <div class="bid-label">CURRENT BID</div>
+                        <div class="bid-amount" id="currentBid">--</div>
+                        <div class="bidding-team" id="biddingTeam"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="bidding-controls">
+                    <h3>BIDDING CONTROLS</h3>
+                    <select id="teamSelect" class="team-select">
+                        <option value="">SELECT TEAM</option>
+                    </select>
+                    <button class="control-btn bid-btn" onclick="placeBid()">💰 PLACE BID</button>
+                    <button class="control-btn sold-btn" onclick="soldPlayer()">✅ SOLD</button>
+                    <button class="control-btn unsold-btn" onclick="unsoldPlayer()">❌ UNSOLD</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-section">
+            <div class="list-section sold-section">
+                <div class="list-header">
+                    <h3>✅ SOLD</h3>
+                    <span class="count-badge" id="soldCount">0</span>
+                </div>
+                <div class="player-list" id="soldList"></div>
+                <div class="export-reset-section">
+                    <button class="export-btn" onclick="exportResults()">💾 EXPORT</button>
+                    <button class="export-btn" onclick="showResults()">📊 RESULTS</button>
+                </div>
+            </div>
+            <div class="list-section unsold-section">
+                <div class="list-header">
+                    <h3>❌ UNSOLD</h3>
+                    <span class="count-badge" id="unsoldCount">0</span>
+                </div>
+                <div class="player-list" id="unsoldList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-modal" id="resultsModal">
+        <div class="results-content">
+            <button class="close-results" onclick="closeResults()">✕</button>
+            <h2 class="results-title">🏆 AUCTION RESULTS</h2>
+            <div class="view-scores-container">
+                <button class="view-scores-btn" id="viewScoresBtn" onclick="toggleScores()">
+                    👁️ VIEW SCORES
+                </button>
+            </div>
+            <div class="results-grid" id="resultsGrid"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+const STORAGE_KEYS = {
+    TEAMS: 'ipl_teams',
+    PLAYERS: 'ipl_players',
+    AUCTION_STATE: 'ipl_auction_state'
+};
+
+let teams = [];
+let players = [];
+let playerImages = {}; // Store uploaded images with player name as key
+let auctionState = {
+    currentPlayerIndex: 0,
+    currentPlayer: null,
+    currentBid: 0,
+    currentBidder: null,
+    isStarted: false
+};
+let scoresVisible = false;
+
+const IPL_TEAMS = [
+    { id: 'csk', name: 'Chennai Super Kings', code: 'CSK', logo: 'images/teamlogo/csk.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 },
+    { id: 'mi', name: 'Mumbai Indians', code: 'MI', logo: 'images/teamlogo/mi.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 },
+    { id: 'rcb', name: 'Royal Challengers Bangalore', code: 'RCB', logo: 'images/teamlogo/rcb.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 },
+    { id: 'kkr', name: 'Kolkata Knight Riders', code: 'KKR', logo: 'images/teamlogo/kkr.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 },
+    { id: 'rr', name: 'Rajasthan Royals', code: 'RR', logo: 'images/teamlogo/rr.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 },
+    { id: 'srh', name: 'Sunrisers Hyderabad', code: 'SRH', logo: 'images/teamlogo/srh.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 },
+    { id: 'dc', name: 'Delhi Capitals', code: 'DC', logo: 'images/teamlogo/dc.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 },
+    { id: 'pbks', name: 'Punjab Kings', code: 'PBKS', logo: 'images/teamlogo/pbks.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 },
+    { id: 'lsg', name: 'Lucknow Super Giants', code: 'LSG', logo: 'images/teamlogo/lsg.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 },
+    { id: 'gt', name: 'Gujarat Titans', code: 'GT', logo: 'images/teamlogo/gt.jpg', budget: 60, spent: 0, squad: [], totalScore: 0 }
+];
+
+const PLAYER_POINTS = {
+    "virat kohli": 98, "jasprit bumrah": 96, "surya k. yadav": 89, "hardik pandya": 90, "rohit sharma": 91,
+    "henry klaasen": 85, "travis head": 88, "ms dhoni": 98, "jos buttler": 82, "mitchell starc": 80,
+    "rishab pant": 87, "david warner": 79, "andre russell": 81, "quinton decock": 80, "faf du plessis": 77,
+    "nicholas pooran": 82, "ben stokes": 75, "rashid khan": 83, "phil salt": 78, "marcus stoinis": 71,
+    "pat cummins": 88, "shakib al hasan": 70, "rajat patidar": 75, "nt tilak varma": 78, "abhishek sharma": 80,
+    "nitish kumar reddy": 81, "ruturaj gaikwad": 80, "tristin stubb": 75, "abhishek porel": 65, "rinku singh": 76,
+    "sanju samson": 79, "yasaswi jaiswal": 81, "riyan parag": 77, "druv jurel": 73, "shimron hetmyer": 80,
+    "sai sudharsan": 75, "rahul tewatia": 71, "sharukh khan": 70, "prabhsimran singh": 70, "sreyas iyer": 88,
+    "david miller": 86, "kl rahul": 88, "harry brook": 81, "devon conway": 79, "j fraser-mcgurk": 71,
+    "aiden markram": 62, "devdut padikal": 72, "rahul tripathi": 69, "jonny bairstow": 78, "rahmanullah gurbaz": 73,
+    "jitesh sharma": 67, "abhinav manohar": 65, "mayank agrawal": 74, "glen phillips": 71, "rovman powell": 68,
+    "ajinkya rahane": 65, "kane williamson": 70, "ks bharat": 61, "alex carey": 64, "don ferreira": 60,
+    "sai hope": 62, "josh inglis": 67, "rian rickelton": 60, "ravindra jadeja": 88, "darel mitchell": 72,
+    "shivam dube": 80, "krunal pandya": 78, "axar ptel": 81, "axar patel": 81, "nitish rana": 67,
+    "ramandeep singh": 63, "washington sundar": 63, "ayush badoni": 60, "sardul thakur": 68, "shashank singh": 68,
+    "shahbaz ahmed": 61, "liam livingstone": 77, "moeen ali": 63, "ravichandran ashwin": 79, "tim david": 72,
+    "venketesh iyer": 73, "deepak hooda": 68, "mitchel marsh": 71, "will jacks": 70, "glenn maxwell": 80,
+    "azmatullah omarzai": 66, "harshal patel": 73, "r shepherd": 62, "rachin ravindra": 70, "mitchel santner": 70,
+    "j bethell": 64, "vijay shankar": 61, "sam curran": 67, "marco jansen": 70, "matheesa pathirana": 80,
+    "lockie ferguson": 74, "kuldeep yadav": 82, "akeel hosein": 62, "sunil narine": 78, "keshav maharaj": 60,
+    "harsit rana": 72, "adil rashid": 63, "sandeep sharma": 68, "spensor johnson": 58, "ravi bisnoi": 62,
+    "umran malik": 64, "kagiso rabada": 70, "ishant sharma": 60, "arshadeep singh": 84, "naveen-ul-haq": 54,
+    "yuzi chahal": 76, "jaydev unadkat": 52, "mohammed shami": 80, "mustafizur rahman": 60, "mohammed siraj": 74,
+    "fazalhaq farooqi": 56, "khalil ahmed": 70, "kuldeep sen": 50, "trent bolt": 78, "lungi ngidi": 60,
+    "josh hazlewood": 70, "mark wood": 64, "avesh khan": 66, "nathan ellis": 62, "prasidh krishna": 64,
+    "sumer joseph": 58, "t natarajan": 68, "dusmant chameera": 52, "anrich nortje": 64, "joshua little": 56,
+    "noor ahmad": 66, "tabre shamsi": 50, "rahul chahar": 60, "rishad hossain": 48, "mahees theekshana": 62,
+    "nandre burger": 40, "adam zampa": 68, "nuwan thushara": 46, "piyush chawla": 61, "matt henry": 66,
+    "deepak chahar": 67, "richard gleeson": 64, "akash deep": 60, "james anderson": 68, "tushar deshpande": 63,
+    "alzarri joseph": 62, "bhuvneshwar kumar": 80, "bhubanwswar kumar": 80, "jhye richardson": 66, "mayank yadav": 68,
+    "mohsin khan": 52, "yash dhull": 56, "angkrish raghuvanshi": 50, "atharva taide": 46, "nehal wadhera": 42,
+    "harpreet brar": 48, "naman dhir": 40, "mahipal lomror": 38, "sameer rizvi": 46, "abdulsamad": 52,
+    "asutosh sharma": 68, "nishantsindhu": 44, "k kushagra": 40, "robin minz": 36, "anuj rawat": 38,
+    "vishnu vinod": 34, "vg arora": 30, "rasik salam": 36, "akash madhwal": 46, "mohitsharma": 66,
+    "simarjeetsingh": 54, "yash thakur": 50, "kartik tyagi": 44, "v vyshak": 32, "s gopal": 40,
+    "m markande": 48, "syuash sharma": 44, "k kartikeya": 40, "mukesh kumar": 48, "swostik chikara": 42,
+    "sb dubey": 40, "sk rasheed": 36, "himmatsingh": 32, "a kamboj": 30, "arshad khan": 38,
+    "swaplin singh": 58, "v bedi": 40, "gurnoor brar": 42, "mukesh choudhry": 56, "a tendulkar": 50,
+    "m siddharth": 42, "ds rathi": 50, "mk pandey": 34, "sachin baby": 30, "harnoorsingh": 50,
+    "c andre siddarth": 54, "yudhvirsingh": 46, "rs hangargekar": 58, "aa kulkarni": 50, "ashwani kumar": 38,
+    "akash singh": 52, "gurjapneet singh": 38, "j yadav": 52, "p arya": 50, "ms bhandage": 58
+};
+
+function normalizePlayerName(name) {
+    return name.toLowerCase()
+        .replace(/\(wk\)/g, '')
+        .replace(/✈️/g, '')
+        .replace(/#u2708#ufe0f/gi, '')
+        .trim()
+        .replace(/\s+/g, ' ');
+}
+
+function getPlayerImage(playerName) {
+    const normalized = normalizePlayerName(playerName);
+    
+    const imageMap = {
+        'abhishek sharma': 'Abhishek Sharma.webp',
+        'adam zampa': 'Adam Zampa.jpg',
+        'aiden markram': 'Aiden Markram #U2708#Ufe0f.jpg',
+        'andre russell': 'Andre Russell #U2708#Ufe0f.jpg',
+        'anrich nortje': 'Anrich Nortje.jpg',
+        'arshdeep singh': 'Arshdeep Singh.jpg',
+        'avesh khan': 'Avesh Khan.jpg',
+        'axar ptel': 'Axar Patel.jpg',
+        'axar patel': 'Axar Patel.jpg',
+        'bhuvneshwar kumar': 'Bhuvneshwar Kumar.jpg',
+        'bhubanwswar kumar': 'Bhuvneshwar Kumar.jpg',
+        'david miller': 'David Miller #U2708#Ufe0f.jpg',
+        'deepak chahar': 'Deepak Chahar.jpg',
+        'devdutt padikkal': 'Devdutt Padikkal.jpg',
+        'devdut padikal': 'Devdutt Padikkal.jpg',
+        'dewald brevis': 'Dewald Brevis #U2708#Ufe0f.jpg',
+        'dhruv jurel': 'Dhruv Jurel.jpg',
+        'druv jurel': 'Dhruv Jurel.jpg',
+        'faf du plessis': 'Faf du Plessis #U2708#Ufe0f.jpg',
+        'glenn maxwell': 'Glenn Maxwell #U2708#Ufe0f.jpg',
+        'glenn philips': 'Glenn Philips #U2708#Ufe0f.jpg',
+        'glen phillips': 'Glenn Philips #U2708#Ufe0f.jpg',
+        'hardik pandya': 'Hardik Pandya.jpg',
+        'harpreet brar': 'Harpreet Brar.jpg',
+        'harry brook': 'Harry Brook #U2708#Ufe0f.jpg',
+        'harshal patel': 'Harshal Patel.jpg',
+        'ishan kishan': 'Ishan Kishan.jpg',
+        'jasprit bumrah': 'Jasprit Bumrah.jpg',
+        'jos buttler': 'Jos Buttler #U2708#Ufe0f.jpg',
+        'kagiso rabada': 'Kagiso Rabada #U2708#Ufe0f.jpg',
+        'kl rahul': 'KL Rahul.jpg',
+        'kuldeep yadav': 'Kuldeep Yadav.jpg',
+        'lockie ferguson': 'Lockie Ferguson #U2708#Ufe0f.jpg',
+        'marcus stoinis': 'Marcus Stoinis #U2708#Ufe0f.jpg',
+        'mark wood': 'Mark Wood #U2708#Ufe0f.jpg',
+        'mitchell starc': 'Mitchell Starc #U2708#Ufe0f.jpg',
+        'mohammed shami': 'Mohammed Shami.jpg',
+        'mohammed siraj': 'Mohammed Siraj.jpg',
+        'ms dhoni': 'MS Dhoni.jpg',
+        'nicholas pooran': 'Nicholas Pooran #U2708#Ufe0f.jpg',
+        'nitish kumar reddy': 'Nitish Kumar Reddy.jpg',
+        'nitish rana': 'Nitish Rana.jpg',
+        'pat cummins': 'Pat Cummins #U2708#Ufe0f.jpg',
+        'quinton de kock': 'Quinton de Kock #U2708#Ufe0f.jpg',
+        'quinton decock': 'Quinton de Kock #U2708#Ufe0f.jpg',
+        'rashid khan': 'Rashid Khan #U2708#Ufe0f.jpg',
+        'ravichandran ashwin': 'Ravichandran Ashwin.jpg',
+        'ravindra jadeja': 'Ravindra Jadeja.jpg',
+        'rinku singh': 'Rinku Singh.jpg',
+        'rishabh pant': 'Rishabh Pant.jpg',
+        'rishab pant': 'Rishabh Pant.jpg',
+        'rohit sharma': 'Rohit Sharma.jpg',
+        'ruturaj gaikwad': 'Ruturaj Gaikwad.jpg',
+        'sanju samson': 'Sanju Samson.jpg',
+        'shivam dube': 'Shivam Dube.jpg',
+        'shreyas iyer': 'Shreyas Iyer.jpg',
+        'sreyas iyer': 'Shreyas Iyer.jpg',
+        'sunil narine': 'Sunil Narine #U2708#Ufe0f.jpg',
+        'suryakumar yadav': 'Suryakumar Yadav.jpg',
+        'surya k. yadav': 'Suryakumar Yadav.jpg',
+        'tilak varma': 'Tilak Varma.jpg',
+        'nt tilak varma': 'Tilak Varma.jpg',
+        'travis head': 'Travis Head #U2708#Ufe0f.jpg',
+        'virat kohli': 'Virat Kohli.jpg',
+        'washington sundar': 'Washington Sundar.jpg',
+        'yashasvi jaiswal': 'Yashasvi Jaiswal.jpg',
+        'yasaswi jaiswal': 'Yashasvi Jaiswal.jpg',
+        'yuzvendra chahal': 'Yuzvendra Chahal.jpg',
+        'yuzi chahal': 'Yuzvendra Chahal.jpg'
+    };
+    
+    const imageName = imageMap[normalized];
+    if (imageName) {
+        return `images/player-images/${imageName}`;
+    }
+    
+    return null;
+}
+
+function getPlayerPoints(playerName) {
+    const normalized = normalizePlayerName(playerName);
+    return PLAYER_POINTS[normalized] || 50;
+}
+
+function saveToStorage() {
+    localStorage.setItem(STORAGE_KEYS.TEAMS, JSON.stringify(teams));
+    localStorage.setItem(STORAGE_KEYS.PLAYERS, JSON.stringify(players));
+    localStorage.setItem(STORAGE_KEYS.AUCTION_STATE, JSON.stringify(auctionState));
+}
+
+function loadFromStorage() {
+    const storedTeams = localStorage.getItem(STORAGE_KEYS.TEAMS);
+    const storedPlayers = localStorage.getItem(STORAGE_KEYS.PLAYERS);
+    const storedState = localStorage.getItem(STORAGE_KEYS.AUCTION_STATE);
+
+    if (storedTeams) teams = JSON.parse(storedTeams);
+    if (storedPlayers) players = JSON.parse(storedPlayers);
+    if (storedState) auctionState = JSON.parse(storedState);
+
+    if (teams.length > 0) {
+        renderTeams();
+        populateTeamSelect();
+    }
+
+    if (players.length > 0) {
+        updateLists();
+    }
+
+    if (auctionState.currentPlayer) {
+        displayCurrentPlayer(auctionState.currentPlayer);
+        updateBidDisplay();
+    }
+}
+
+function enterAuction() {
+    document.getElementById('heroSection').style.display = 'none';
+    document.getElementById('auctionSection').style.display = 'flex';
+}
+
+document.getElementById('excelUpload').addEventListener('change', handleExcelUpload);
+document.getElementById('imageUpload').addEventListener('change', handleImageUpload);
+
+function handleImageUpload(event) {
+    const files = event.target.files;
+    if (!files || files.length === 0) return;
+    
+    playerImages = {}; // Clear previous images
+    let loadedCount = 0;
+    
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const fileName = file.name;
+        
+        // Extract player name from filename (remove extension)
+        const playerName = fileName.replace(/\.(jpg|jpeg|png|webp|gif)$/i, '').trim();
+        
+        // Create a FileReader to convert image to base64
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            playerImages[playerName] = e.target.result;
+            loadedCount++;
+            
+            if (loadedCount === files.length) {
+                alert(`Successfully loaded ${Object.keys(playerImages).length} player images!`);
+                console.log('Loaded player images:', Object.keys(playerImages));
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function handleExcelUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const sheetName = workbook.SheetNames[0];
+            const worksheet = workbook.Sheets[sheetName];
+            const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+            parseExcelData(jsonData);
+            alert(`${players.length} players uploaded successfully!`);
+            updateLists();
+            saveToStorage();
+        } catch (error) {
+            console.error('Excel parsing error:', error);
+            alert('Error parsing Excel file');
+        }
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+function parseExcelData(data) {
+    players = [];
+    const batsmen = [];
+    const bowlers = [];
+    const allRounders = [];
+
+    for (let i = 1; i < data.length; i++) {
+        const row = data[i];
+        
+        if (row[1] && row[2]) {
+            const playerName = String(row[1]).trim();
+            batsmen.push({
+                id: `bat_${i}`,
+                name: playerName,
+                category: 'BATSMAN',
+                basePrice: parseFloat(row[2]),
+                currentBid: 0,
+                status: 'AVAILABLE',
+                soldTo: null,
+                soldPrice: 0,
+                points: getPlayerPoints(playerName),
+                image: getPlayerImage(playerName)
+            });
+        }
+        
+        if (row[4] && row[5]) {
+            const playerName = String(row[4]).trim();
+            bowlers.push({
+                id: `bow_${i}`,
+                name: playerName,
+                category: 'BOWLER',
+                basePrice: parseFloat(row[5]),
+                currentBid: 0,
+                status: 'AVAILABLE',
+                soldTo: null,
+                soldPrice: 0,
+                points: getPlayerPoints(playerName),
+                image: getPlayerImage(playerName)
+            });
+        }
+        
+        if (row[7] && row[8]) {
+            const playerName = String(row[7]).trim();
+            allRounders.push({
+                id: `all_${i}`,
+                name: playerName,
+                category: 'ALL ROUNDER',
+                basePrice: parseFloat(row[8]),
+                currentBid: 0,
+                status: 'AVAILABLE',
+                soldTo: null,
+                soldPrice: 0,
+                points: getPlayerPoints(playerName),
+                image: getPlayerImage(playerName)
+            });
+        }
+    }
+
+    const maxLength = Math.max(batsmen.length, bowlers.length, allRounders.length);
+    
+    for (let i = 0; i < maxLength; i++) {
+        if (i < batsmen.length) players.push(batsmen[i]);
+        if (i < bowlers.length) players.push(bowlers[i]);
+        if (i < allRounders.length) players.push(allRounders[i]);
+    }
+}
+
+function initializeAuction() {
+    teams = JSON.parse(JSON.stringify(IPL_TEAMS));
+    
+    auctionState = {
+        currentPlayerIndex: 0,
+        currentPlayer: null,
+        currentBid: 0,
+        currentBidder: null,
+        isStarted: false
+    };
+
+    renderTeams();
+    populateTeamSelect();
+    saveToStorage();
+    alert('Teams initialized! Upload player Excel file to continue.');
+}
+
+function renderTeams() {
+    const grid = document.getElementById('teamsGrid');
+    grid.innerHTML = teams.map(team => `
+        <div class="team-card" data-team-id="${team.id}">
+            <img src="${team.logo}" class="team-logo" alt="${team.code}">
+            <div class="team-name">${team.code}</div>
+            <div class="team-budget">${team.budget.toFixed(1)}</div>
+            <div class="team-spent">Spent: ${team.spent.toFixed(1)}</div>
+        </div>
+    `).join('');
+}
+
+function populateTeamSelect() {
+    const select = document.getElementById('teamSelect');
+    select.innerHTML = '<option value="">SELECT TEAM</option>' + 
+        teams.map(team => `<option value="${team.id}">${team.name}</option>`).join('');
+}
+
+function startAuction() {
+    if (players.length === 0) {
+        alert('Please upload players first!');
+        return;
+    }
+
+    if (teams.length === 0) {
+        alert('Please initialize teams first!');
+        return;
+    }
+
+    const availablePlayers = players.filter(p => p.status === 'AVAILABLE');
+    if (availablePlayers.length === 0) {
+        alert('No players available!');
+        return;
+    }
+
+    auctionState.isStarted = true;
+    auctionState.currentPlayer = availablePlayers[0];
+    auctionState.currentPlayerIndex = 1;
+    auctionState.currentBid = 0;
+    auctionState.currentBidder = null;
+
+    displayCurrentPlayer(auctionState.currentPlayer);
+    saveToStorage();
+}
+
+function displayCurrentPlayer(player) {
+    if (!player) return;
+
+    const avatarContainer = document.getElementById('playerAvatarContainer');
+    
+    // Try to find matching image from uploaded images
+    let imageSource = null;
+    const playerName = player.name.trim();
+    
+    // Check for exact match first
+    if (playerImages[playerName]) {
+        imageSource = playerImages[playerName];
+    } else {
+        // Try case-insensitive match
+        const keys = Object.keys(playerImages);
+        const matchedKey = keys.find(key => key.toLowerCase() === playerName.toLowerCase());
+        if (matchedKey) {
+            imageSource = playerImages[matchedKey];
+        }
+    }
+    
+    if (imageSource) {
+        // Use uploaded image
+        avatarContainer.innerHTML = `<img src="${imageSource}" alt="${player.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" style="display:block;"><span style="display:none;">${player.name.charAt(0).toUpperCase()}</span>`;
+    } else {
+        // Fallback to first letter
+        avatarContainer.innerHTML = `<span>${player.name.charAt(0).toUpperCase()}</span>`;
+    }
+    
+    document.getElementById('playerName').textContent = player.name;
+    document.getElementById('playerCategory').textContent = player.category;
+    document.getElementById('playerBasePrice').textContent = player.basePrice.toFixed(2);
+
+    document.getElementById('currentBid').textContent = '--';
+    document.getElementById('biddingTeam').textContent = '';
+
+    const card = document.querySelector('.player-card');
+    card.style.animation = 'none';
+    setTimeout(() => {
+        card.style.animation = 'cardFloat 6s ease-in-out infinite';
+    }, 10);
+}
+
+function updateBidDisplay() {
+    const bidAmount = document.getElementById('currentBid');
+    const biddingTeamEl = document.getElementById('biddingTeam');
+    
+    if (auctionState.currentBid > 0) {
+        bidAmount.textContent = `${auctionState.currentBid.toFixed(2)} CR`;
+        
+        if (auctionState.currentBidder) {
+            const team = teams.find(t => t.id === auctionState.currentBidder);
+            if (team) {
+                biddingTeamEl.textContent = team.name;
+                highlightBiddingTeam(team.id);
+            }
+        }
+    } else {
+        bidAmount.textContent = '--';
+        biddingTeamEl.textContent = '';
+        clearBiddingTeamHighlight();
+    }
+}
+
+function highlightBiddingTeam(teamId) {
+    document.querySelectorAll('.team-card').forEach(card => {
+        card.classList.remove('active-bidder');
+        if (card.dataset.teamId === teamId) {
+            card.classList.add('active-bidder');
+        }
+    });
+}
+
+function clearBiddingTeamHighlight() {
+    document.querySelectorAll('.team-card').forEach(card => {
+        card.classList.remove('active-bidder');
+    });
+}
+
+function placeBid() {
+    const teamId = document.getElementById('teamSelect').value;
+    
+    if (!teamId) {
+        alert('Please select a team');
+        return;
+    }
+
+    if (!auctionState.currentPlayer) {
+        alert('No player in auction!');
+        return;
+    }
+
+    const team = teams.find(t => t.id === teamId);
+    if (!team) return;
+
+    let increment = 0.1;
+    const currentBid = auctionState.currentBid || auctionState.currentPlayer.basePrice;
+    
+    if (currentBid < 2) {
+        increment = 0.1;
+    } else if (currentBid >= 2 && currentBid < 5) {
+        increment = 0.2;
+    } else if (currentBid >= 5) {
+        increment = 0.25;
+    }
+
+    const newBid = auctionState.currentBid === 0 
+        ? auctionState.currentPlayer.basePrice 
+        : auctionState.currentBid + increment;
+
+    const previousBid = auctionState.currentBidder === teamId ? auctionState.currentBid : 0;
+    const additionalCost = newBid - previousBid;
+
+    if (team.budget >= additionalCost) {
+        auctionState.currentBid = newBid;
+        auctionState.currentBidder = teamId;
+        
+        updateBidDisplay();
+        saveToStorage();
+    } else {
+        alert(`${team.name} doesn't have enough budget!`);
+    }
+}
+
+function showPopup(type) {
+    const playerSection = document.querySelector('.player-section');
+    const popup = document.createElement('div');
+    popup.className = type === 'sold' ? 'sold-popup' : 'unsold-popup';
+    popup.innerHTML = `<div class="popup-text">${type === 'sold' ? 'SOLD!' : 'UNSOLD!'}</div>`;
+    playerSection.appendChild(popup);
+    
+    setTimeout(() => {
+        popup.remove();
+    }, 2000);
+}
+
+function soldPlayer() {
+    if (!auctionState.currentPlayer) {
+        alert('No player in auction!');
+        return;
+    }
+
+    if (auctionState.currentBid === 0) {
+        alert('No bids placed!');
+        return;
+    }
+
+    const team = teams.find(t => t.id === auctionState.currentBidder);
+    if (!team) return;
+
+    const player = players.find(p => p.id === auctionState.currentPlayer.id);
+    if (!player) return;
+
+    player.status = 'SOLD';
+    player.soldTo = team.id;
+    player.soldPrice = auctionState.currentBid;
+
+    team.spent += auctionState.currentBid;
+    team.budget -= auctionState.currentBid;
+    team.squad.push({
+        playerId: player.id,
+        playerName: player.name,
+        category: player.category,
+        price: auctionState.currentBid,
+        points: player.points
+    });
+    team.totalScore += player.points;
+
+    auctionState.currentBid = 0;
+    auctionState.currentBidder = null;
+
+    renderTeams();
+    updateLists();
+    saveToStorage();
+
+    showPopup('sold');
+    clearBiddingTeamHighlight();
+    
+    setTimeout(() => {
+        nextPlayer();
+    }, 2000);
+}
+
+function unsoldPlayer() {
+    if (!auctionState.currentPlayer) {
+        alert('No player in auction!');
+        return;
+    }
+
+    const player = players.find(p => p.id === auctionState.currentPlayer.id);
+    if (!player) return;
+
+    player.status = 'UNSOLD';
+
+    auctionState.currentBid = 0;
+    auctionState.currentBidder = null;
+
+    updateLists();
+    saveToStorage();
+
+    showPopup('unsold');
+    clearBiddingTeamHighlight();
+    
+    setTimeout(() => {
+        nextPlayer();
+    }, 2000);
+}
+
+function nextPlayer() {
+    const availablePlayers = players.filter(p => p.status === 'AVAILABLE');
+    
+    if (availablePlayers.length === 0) {
+        alert('All players have been auctioned!');
+        return;
+    }
+
+    auctionState.currentPlayer = availablePlayers[0];
+    auctionState.currentPlayerIndex++;
+    auctionState.currentBid = 0;
+    auctionState.currentBidder = null;
+
+    displayCurrentPlayer(auctionState.currentPlayer);
+    saveToStorage();
+}
+
+function updateLists() {
+    const soldPlayers = players.filter(p => p.status === 'SOLD');
+    const unsoldPlayers = players.filter(p => p.status === 'UNSOLD');
+
+    document.getElementById('soldCount').textContent = soldPlayers.length;
+    document.getElementById('unsoldCount').textContent = unsoldPlayers.length;
+
+    const soldList = document.getElementById('soldList');
+    soldList.innerHTML = soldPlayers.map(p => {
+        const team = teams.find(t => t.id === p.soldTo);
+        return `
+            <div class="player-list-item">
+                <div>
+                    <div class="player-list-name">${p.name}</div>
+                    <div class="player-list-team">${team ? team.name : ''}</div>
+                </div>
+                <div class="player-list-info">
+                    <div class="player-list-price">${p.soldPrice.toFixed(2)} CR</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    const unsoldList = document.getElementById('unsoldList');
+    unsoldList.innerHTML = unsoldPlayers.map(p => `
+        <div class="player-list-item">
+            <div class="player-list-name">${p.name}</div>
+            <div class="player-list-info">
+                <div class="player-list-price">${p.basePrice.toFixed(2)} CR</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function toggleScores() {
+    scoresVisible = !scoresVisible;
+    const btn = document.getElementById('viewScoresBtn');
+    const scores = document.querySelectorAll('.result-team-score');
+    const playerPrices = document.querySelectorAll('.player-price-points');
+    
+    if (scoresVisible) {
+        btn.classList.add('active');
+        btn.textContent = '👁️ HIDE SCORES';
+        scores.forEach(score => score.classList.add('visible'));
+        playerPrices.forEach(price => price.classList.add('visible'));
+    } else {
+        btn.classList.remove('active');
+        btn.textContent = '👁️ VIEW SCORES';
+        scores.forEach(score => score.classList.remove('visible'));
+        playerPrices.forEach(price => price.classList.remove('visible'));
+    }
+}
+
+function showResults() {
+    const modal = document.getElementById('resultsModal');
+    const grid = document.getElementById('resultsGrid');
+
+    const sortedTeams = [...teams].sort((a, b) => b.totalScore - a.totalScore);
+
+    grid.innerHTML = sortedTeams.map(team => `
+        <div class="result-team-card">
+            <div class="result-team-header">
+                <img src="${team.logo}" class="result-team-logo" alt="${team.code}">
+                <div class="result-team-name">${team.name}</div>
+                <div class="result-team-score">
+                    <span class="score-icon">👁️</span>
+                    <span>${team.totalScore} POINTS</span>
+                </div>
+                <div class="result-team-budget">
+                    Budget: ${team.budget.toFixed(2)} CR | Spent: ${team.spent.toFixed(2)} CR
+                </div>
+            </div>
+            <div class="result-team-squad">
+                <div class="result-squad-header">SQUAD (${team.squad.length} Players)</div>
+                ${team.squad.map(p => `
+                    <div class="result-squad-item">
+                        ${p.playerName} - ${p.category}<span class="player-price-points"> - ${p.price.toFixed(2)} CR (${p.points} pts)</span>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+
+    scoresVisible = false;
+    document.getElementById('viewScoresBtn').classList.remove('active');
+    document.getElementById('viewScoresBtn').textContent = '👁️ VIEW SCORES';
+
+    modal.classList.add('active');
+}
+
+function closeResults() {
+    document.getElementById('resultsModal').classList.remove('active');
+}
+
+function exportResults() {
+    if (teams.length === 0 || players.length === 0) {
+        alert('No data to export!');
+        return;
+    }
+
+    const wb = XLSX.utils.book_new();
+
+    teams.forEach(team => {
+        const squadData = [
+            ['Player Name', 'Category', 'Sold Price', 'Points'],
+            ...team.squad.map(s => [s.playerName, s.category, s.price, s.points]),
+            [],
+            ['Total Spent', team.spent],
+            ['Remaining Budget', team.budget],
+            ['Total Score', team.totalScore]
+        ];
+
+        const ws = XLSX.utils.aoa_to_sheet(squadData);
+        XLSX.utils.book_append_sheet(wb, ws, team.code);
+    });
+
+    const soldPlayers = players.filter(p => p.status === 'SOLD');
+    const soldData = [
+        ['Player Name', 'Category', 'Base Price', 'Sold Price', 'Team', 'Points'],
+        ...soldPlayers.map(p => {
+            const team = teams.find(t => t.id === p.soldTo);
+            return [p.name, p.category, p.basePrice, p.soldPrice, team ? team.name : '', p.points];
+        })
+    ];
+    const soldSheet = XLSX.utils.aoa_to_sheet(soldData);
+    XLSX.utils.book_append_sheet(wb, soldSheet, 'All Sold Players');
+
+    const unsoldPlayers = players.filter(p => p.status === 'UNSOLD');
+    const unsoldData = [
+        ['Player Name', 'Category', 'Base Price', 'Points'],
+        ...unsoldPlayers.map(p => [p.name, p.category, p.basePrice, p.points])
+    ];
+    const unsoldSheet = XLSX.utils.aoa_to_sheet(unsoldData);
+    XLSX.utils.book_append_sheet(wb, unsoldSheet, 'Unsold Players');
+
+    XLSX.writeFile(wb, 'IPL_Auction_Results.xlsx');
+}
+
+function resetAll() {
+    if (!confirm('This will reset the entire auction. Are you sure?')) return;
+    if (!confirm('ALL DATA WILL BE LOST. Continue?')) return;
+
+    teams = [];
+    players = [];
+    playerImages = {};
+    auctionState = {
+        currentPlayerIndex: 0,
+        currentPlayer: null,
+        currentBid: 0,
+        currentBidder: null,
+        isStarted: false
+    };
+
+    localStorage.clear();
+    
+    // Reload the page to start fresh
+    location.reload();
+}
+
+window.addEventListener('load', () => {
+    // Don't load from storage - always start fresh
+    // loadFromStorage();
+});
+
+// Warn user before page refresh/close
+window.addEventListener('beforeunload', (e) => {
+    // Only show warning if there's data (teams or players loaded)
+    if (teams.length > 0 || players.length > 0) {
+        e.preventDefault();
+        e.returnValue = ''; // Modern browsers require this
+        return ''; // For older browsers
+    }
+});
+    </script>
+</body>
+</html>
